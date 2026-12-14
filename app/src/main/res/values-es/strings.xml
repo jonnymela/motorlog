@@ -1,0 +1,126 @@
+<resources>
+    <string name="app_name">MotorLog</string>
+
+    <!-- Navegación -->
+    <string name="nav_garage">Garaje</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_statistics">Estadísticas</string>
+
+    <!-- Acciones y Menú Inferior -->
+    <string name="add_invoice">Añadir Factura</string>
+    <string name="take_photo">Hacer foto (Cámara)</string>
+    <string name="take_photo_desc">Foto a máxima resolución para mejor lectura de textos</string>
+    <string name="upload_pdf">Subir PDF o Imagen</string>
+    <string name="upload_pdf_desc">Selecciona una foto o documento PDF de tu dispositivo</string>
+    <string name="manual_entry">Registro Manual</string>
+    <string name="manual_entry_desc">Introduce los datos de la factura a mano</string>
+    <string name="invoice_reading">Gemini está leyendo la factura...</string>
+    <string name="invoice_saved">Factura guardada con éxito</string>
+    <string name="camera_permission_required">Se requiere permiso de cámara para hacer fotos</string>
+    <string name="error_opening_camera">Error al abrir la cámara: %1$s</string>
+
+    <!-- Pantalla Garaje -->
+    <string name="garage_title">Garaje</string>
+    <string name="add_vehicle">Añadir Vehículo</string>
+    <string name="delete_vehicle">Eliminar Vehículo</string>
+    <string name="delete_vehicle_confirm">¿Estás seguro de que deseas eliminar %1$s %2$s (%3$s) y todo su historial de mantenimientos? Esta acción no se puede deshacer.</string>
+    <string name="vehicle_deleted">Vehículo eliminado</string>
+    <string name="welcome_message">¡Bienvenido a MotorLog! Añade tu primer vehículo para empezar a gestionar tus mantenimientos.</string>
+    <string name="create_first_vehicle">Crear Primer Vehículo</string>
+    <string name="active_vehicle">Vehículo activo</string>
+    <string name="select_vehicle">Seleccionar vehículo</string>
+    <string name="no_plate">Sin matr.</string>
+    <string name="vehicle_type">Tipo de vehículo</string>
+    <string name="car">Coche</string>
+    <string name="motorcycle">Moto</string>
+    <string name="brand_hint">Marca (ej. SEAT, Yamaha)</string>
+    <string name="model_hint">Modelo (ej. León, MT-07)</string>
+    <string name="license_plate">Matrícula</string>
+    <string name="year">Año</string>
+    <string name="current_mileage">Kilometraje actual</string>
+    <string name="err_brand_model_required">Por favor, introduce la marca y el modelo.</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="mileage">Kilometraje</string>
+    <string name="spend_in_year">Gasto Año %1$s</string>
+    <string name="alerts_reminders">Alertas y Recordatorios</string>
+    <string name="oil_filter_due">Revisión de Aceite y Filtros</string>
+    <string name="oil_no_records">Sin registros de cambio de aceite</string>
+    <string name="oil_km_passed">Han pasado %1$d km desde la última revisión</string>
+    <string name="oil_up_to_date">✓ Aceite y Filtros al día (última revisión a los %1$d km)</string>
+    <string name="inspection_due">Inspección ITV / Trámites</string>
+    <string name="inspection_no_records">Sin registros de ITV para este vehículo</string>
+    <string name="inspection_registered">✓ ITV registrada (%1$s)</string>
+    <string name="recent_services">Últimas Intervenciones</string>
+    <string name="no_invoices_yet">Aún no hay facturas registradas para este vehículo.</string>
+    <string name="unspecified_workshop">Taller no especificado</string>
+    <string name="date_km_format">Fecha: %1$s · %2$s km</string>
+    <string name="services_summary_format">%1$d servicio(s): %2$s</string>
+    <string name="update_mileage">Actualizar Kilometraje</string>
+    <string name="new_mileage_label">Nuevo Kilometraje (km)</string>
+    <string name="edit_itv_title">Editar Fecha de ITV</string>
+    <string name="itv_date_label">Fecha (AAAA-MM-DD)</string>
+    <string name="itv_updated">Fecha de ITV actualizada</string>
+
+    <!-- Pantalla Historial -->
+    <string name="export_pdf_dossier">Exportar Dossier PDF (Modo Venta)</string>
+    <string name="search_placeholder">Buscar por taller o servicio...</string>
+    <string name="all_categories">Todas</string>
+    <string name="no_invoices_found">No se encontraron facturas.</string>
+    <string name="delete_invoice_title">Eliminar Factura</string>
+    <string name="delete_invoice_confirm">¿Estás seguro de que deseas eliminar esta factura y sus servicios? Esta acción no se puede deshacer.</string>
+    <string name="delete">Eliminar</string>
+    <string name="edit">Editar</string>
+    <string name="edit_invoice_title">Editar Factura</string>
+    <string name="invoice_updated">Factura actualizada con éxito</string>
+    <string name="included_services">Servicios incluidos:</string>
+    <string name="view_original_doc">Ver Documento Original</string>
+    <string name="close">Cerrar</string>
+    <string name="err_file_not_found">No se encontró el archivo del documento original</string>
+    <string name="invoice_deleted">Factura eliminada</string>
+
+    <!-- Pantalla Estadísticas -->
+    <string name="this_year">Este año (%1$s)</string>
+    <string name="all_time">Histórico Total</string>
+    <string name="total_spend">Gasto Total</string>
+    <string name="workshop_visits">Visitas al Taller</string>
+    <string name="avg_cost_per_km">Coste Medio por Km</string>
+    <string name="estimated_mileage_sub">Estimado según kilometraje actual acumulado (%1$d km)</string>
+    <string name="breakdown_by_category">Desglose por Categoría</string>
+    <string name="no_expenses_period">No hay gastos registrados en el periodo seleccionado.</string>
+
+    <!-- Pantalla Revisión y Confirmación -->
+    <string name="review_confirm_invoice">Revisar y Confirmar Factura</string>
+    <string name="err_select_vehicle">Debes seleccionar o crear un vehículo para asignar la factura.</string>
+    <string name="assigned_vehicle">Vehículo Asignado</string>
+    <string name="create_new_vehicle_btn">+ Crear nuevo vehículo</string>
+    <string name="add_first_vehicle_btn">Añadir primer vehículo</string>
+    <string name="invoice_details">Datos de la Factura</string>
+    <string name="workshop_merchant">Taller / Establecimiento</string>
+    <string name="date_label">Fecha (YYYY-MM-DD)</string>
+    <string name="mileage_label">Kilómetros</string>
+    <string name="total_label">Total (€)</string>
+    <string name="currency_label">Moneda</string>
+    <string name="service_breakdown">Desglose de Servicios</string>
+    <string name="add">Añadir</string>
+    <string name="category">Categoría</string>
+    <string name="description">Descripción</string>
+    <string name="cost">Coste (€)</string>
+    <string name="delete_service">Eliminar servicio</string>
+
+    <!-- Categorías de Servicio -->
+    <string name="cat_oil_filters">Aceite y Filtros</string>
+    <string name="cat_tires_wheels">Neumáticos</string>
+    <string name="cat_brakes">Frenos</string>
+    <string name="cat_battery_electrical">Batería y Electricidad</string>
+    <string name="cat_transmission_clutch">Transmisión y Embrague</string>
+    <string name="cat_chain_drive">Kit de Arrastre / Cadena</string>
+    <string name="cat_suspension_steering">Suspensión y Dirección</string>
+    <string name="cat_engine_timing">Motor y Distribución</string>
+    <string name="cat_exhaust_emissions">Escape y Emisiones</string>
+    <string name="cat_hvac">Climatización</string>
+    <string name="cat_inspection">ITV y Trámites</string>
+    <string name="cat_bodywork_glass">Chapa, Pintura y Lunas</string>
+    <string name="cat_general_service">Revisión General</string>
+    <string name="cat_other">Otros</string>
+</resources>

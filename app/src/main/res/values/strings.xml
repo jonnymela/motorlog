@@ -1,0 +1,126 @@
+<resources>
+    <string name="app_name">MotorLog</string>
+
+    <!-- Navigation -->
+    <string name="nav_garage">Garage</string>
+    <string name="nav_history">History</string>
+    <string name="nav_statistics">Statistics</string>
+
+    <!-- Bottom Sheet & Actions -->
+    <string name="add_invoice">Add Invoice</string>
+    <string name="take_photo">Take photo (Camera)</string>
+    <string name="take_photo_desc">Full resolution photo for best text recognition</string>
+    <string name="upload_pdf">Upload PDF or Image</string>
+    <string name="upload_pdf_desc">Select a photo or PDF document from your device</string>
+    <string name="manual_entry">Manual Entry</string>
+    <string name="manual_entry_desc">Enter invoice details manually</string>
+    <string name="invoice_reading">Gemini is reading the invoice...</string>
+    <string name="invoice_saved">Invoice saved successfully</string>
+    <string name="camera_permission_required">Camera permission is required to take photos</string>
+    <string name="error_opening_camera">Error opening camera: %1$s</string>
+
+    <!-- Garage Screen -->
+    <string name="garage_title">Garage</string>
+    <string name="add_vehicle">Add Vehicle</string>
+    <string name="delete_vehicle">Delete Vehicle</string>
+    <string name="delete_vehicle_confirm">Are you sure you want to delete %1$s %2$s (%3$s) and all its maintenance history? This action cannot be undone.</string>
+    <string name="vehicle_deleted">Vehicle deleted</string>
+    <string name="welcome_message">Welcome to MotorLog! Add your first vehicle to start tracking your maintenance.</string>
+    <string name="create_first_vehicle">Create First Vehicle</string>
+    <string name="active_vehicle">Active vehicle</string>
+    <string name="select_vehicle">Select vehicle</string>
+    <string name="no_plate">No plate</string>
+    <string name="vehicle_type">Vehicle Type</string>
+    <string name="car">Car</string>
+    <string name="motorcycle">Motorcycle</string>
+    <string name="brand_hint">Brand (e.g. Ford, Yamaha)</string>
+    <string name="model_hint">Model (e.g. Focus, MT-07)</string>
+    <string name="license_plate">License Plate</string>
+    <string name="year">Year</string>
+    <string name="current_mileage">Current Mileage</string>
+    <string name="err_brand_model_required">Please enter the brand and model.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="mileage">Mileage</string>
+    <string name="spend_in_year">Spend in %1$s</string>
+    <string name="alerts_reminders">Alerts &amp; Reminders</string>
+    <string name="oil_filter_due">Oil &amp; Filter Change Due</string>
+    <string name="oil_no_records">No oil change records found</string>
+    <string name="oil_km_passed">%1$d km since last service</string>
+    <string name="oil_up_to_date">✓ Oil &amp; Filters up to date (last service at %1$d km)</string>
+    <string name="inspection_due">Vehicle Inspection / MOT</string>
+    <string name="inspection_no_records">No inspection records for this vehicle</string>
+    <string name="inspection_registered">✓ Inspection registered (%1$s)</string>
+    <string name="recent_services">Recent Services</string>
+    <string name="no_invoices_yet">No invoices registered for this vehicle yet.</string>
+    <string name="unspecified_workshop">Unspecified workshop</string>
+    <string name="date_km_format">Date: %1$s · %2$s km</string>
+    <string name="services_summary_format">%1$d service(s): %2$s</string>
+    <string name="update_mileage">Update Mileage</string>
+    <string name="new_mileage_label">New Mileage (km)</string>
+    <string name="edit_itv_title">Edit Inspection / MOT Date</string>
+    <string name="itv_date_label">Date (YYYY-MM-DD)</string>
+    <string name="itv_updated">Inspection date updated</string>
+
+    <!-- History Screen -->
+    <string name="export_pdf_dossier">Export PDF Dossier (Sale Mode)</string>
+    <string name="search_placeholder">Search by workshop or service...</string>
+    <string name="all_categories">All</string>
+    <string name="no_invoices_found">No invoices found.</string>
+    <string name="delete_invoice_title">Delete Invoice</string>
+    <string name="delete_invoice_confirm">Are you sure you want to delete this invoice and its services? This action cannot be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="edit_invoice_title">Edit Invoice</string>
+    <string name="invoice_updated">Invoice updated successfully</string>
+    <string name="included_services">Included services:</string>
+    <string name="view_original_doc">View Original Document</string>
+    <string name="close">Close</string>
+    <string name="err_file_not_found">Original document file not found</string>
+    <string name="invoice_deleted">Invoice deleted</string>
+
+    <!-- Statistics Screen -->
+    <string name="this_year">This Year (%1$s)</string>
+    <string name="all_time">All Time</string>
+    <string name="total_spend">Total Spend</string>
+    <string name="workshop_visits">Workshop Visits</string>
+    <string name="avg_cost_per_km">Average Cost per Km</string>
+    <string name="estimated_mileage_sub">Estimated based on accumulated current mileage (%1$d km)</string>
+    <string name="breakdown_by_category">Breakdown by Category</string>
+    <string name="no_expenses_period">No expenses recorded for the selected period.</string>
+
+    <!-- Validation & Confirmation Screen -->
+    <string name="review_confirm_invoice">Review &amp; Confirm Invoice</string>
+    <string name="err_select_vehicle">You must select or create a vehicle to assign the invoice.</string>
+    <string name="assigned_vehicle">Assigned Vehicle</string>
+    <string name="create_new_vehicle_btn">+ Create new vehicle</string>
+    <string name="add_first_vehicle_btn">Add first vehicle</string>
+    <string name="invoice_details">Invoice Details</string>
+    <string name="workshop_merchant">Workshop / Merchant</string>
+    <string name="date_label">Date (YYYY-MM-DD)</string>
+    <string name="mileage_label">Mileage (km)</string>
+    <string name="total_label">Total (€)</string>
+    <string name="currency_label">Currency</string>
+    <string name="service_breakdown">Service Breakdown</string>
+    <string name="add">Add</string>
+    <string name="category">Category</string>
+    <string name="description">Description</string>
+    <string name="cost">Cost (€)</string>
+    <string name="delete_service">Delete service</string>
+
+    <!-- Service Categories -->
+    <string name="cat_oil_filters">Oil &amp; Filters</string>
+    <string name="cat_tires_wheels">Tires &amp; Wheels</string>
+    <string name="cat_brakes">Brakes</string>
+    <string name="cat_battery_electrical">Battery &amp; Electrical</string>
+    <string name="cat_transmission_clutch">Transmission &amp; Clutch</string>
+    <string name="cat_chain_drive">Chain &amp; Drive Kit</string>
+    <string name="cat_suspension_steering">Suspension &amp; Steering</string>
+    <string name="cat_engine_timing">Engine &amp; Timing</string>
+    <string name="cat_exhaust_emissions">Exhaust &amp; Emissions</string>
+    <string name="cat_hvac">HVAC / Air Conditioning</string>
+    <string name="cat_inspection">Inspection &amp; Registration</string>
+    <string name="cat_bodywork_glass">Bodywork, Paint &amp; Glass</string>
+    <string name="cat_general_service">General Service</string>
+    <string name="cat_other">Other</string>
+</resources>

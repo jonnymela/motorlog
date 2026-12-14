@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Arco del Velocímetro (Ámbar) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FBBF24"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M36,32 A24,24 0 0,1 72,32" />
+
+    <!-- M Geométrica Estilizada (Blanco) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,72 L30,36 L40,36 L54,54 L68,36 L78,36 L78,72 L68,72 L68,48 L56,64 L52,64 L40,48 L40,72 Z" />
+
+    <!-- Aguja del Velocímetro (Ámbar) -->
+    <path
+        android:fillColor="#FBBF24"
+        android:strokeColor="#FBBF24"
+        android:strokeWidth="1"
+        android:strokeLineJoin="round"
+        android:pathData="M52,54 L67,39 L56,51 Z" />
+
+    <!-- Punto Central de la Aguja (Ámbar) -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M54,54 m-3.5,0 a3.5,3.5 0 1,1 7,0 a3.5,3.5 0 1,1 -7,0" />
+
+</vector>
