@@ -14,9 +14,12 @@ import com.motorlog.app.data.model.FacturaEscaneada
 import com.motorlog.app.data.model.ServicioDetectado
 import com.motorlog.app.data.repository.MotorLogRepository
 import com.motorlog.app.utils.FileStorageHelper
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
 sealed interface ScanUiState {
@@ -64,17 +67,20 @@ class MotorLogViewModel(
         }
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun observarFacturasVehiculoActivo() {
         viewModelScope.launch {
-            _vehiculoActivo.collect { vehiculo ->
-                if (vehiculo != null) {
-                    repository.getFacturasPorVehiculo(vehiculo.id).collect { facturas ->
-                        _facturasVehiculoActivo.value = facturas
+            _vehiculoActivo
+                .flatMapLatest { vehiculo ->
+                    if (vehiculo != null) {
+                        repository.getFacturasPorVehiculo(vehiculo.id)
+                    } else {
+                        flowOf(emptyList())
                     }
-                } else {
-                    _facturasVehiculoActivo.value = emptyList()
                 }
-            }
+                .collect { facturas ->
+                    _facturasVehiculoActivo.value = facturas
+                }
         }
     }
 
