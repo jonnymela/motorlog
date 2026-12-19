@@ -26,6 +26,7 @@ data class FacturaEntity(
     val kilometraje: Int? = null,
     val totalFactura: Double? = null,
     val moneda: String = "EUR",
+    val currencyCode: String = "EUR",
     val archivoUri: String? = null,
     val notas: String? = null
 )

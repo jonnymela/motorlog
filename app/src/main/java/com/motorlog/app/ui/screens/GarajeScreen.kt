@@ -27,6 +27,8 @@ import java.util.Calendar
 import androidx.compose.ui.res.stringResource
 import com.motorlog.ai.R
 import com.motorlog.app.utils.CategoriaServicio
+import com.motorlog.app.utils.CurrencyFormatter
+import com.motorlog.app.utils.UserPreferencesManager
 
 import androidx.compose.material.icons.filled.Delete
 
@@ -267,8 +269,10 @@ fun GarajeScreen(
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(stringResource(R.string.spend_in_year, anioActual), style = MaterialTheme.typography.labelMedium)
                             Spacer(modifier = Modifier.height(4.dp))
+                            val context = androidx.compose.ui.platform.LocalContext.current
+                            val defaultCurrency = remember { UserPreferencesManager.getDefaultCurrencyCode(context) }
                             Text(
-                                text = String.format(java.util.Locale.US, "%.2f €", gastoAnioActual),
+                                text = CurrencyFormatter.format(gastoAnioActual, defaultCurrency),
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
@@ -421,7 +425,7 @@ fun FacturaResumenCard(
                 }
             }
             Text(
-                text = String.format(java.util.Locale.US, "%.2f %s", f.totalFactura ?: 0.0, f.moneda),
+                text = CurrencyFormatter.format(f.totalFactura ?: 0.0, f.currencyCode.ifBlank { f.moneda }),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary

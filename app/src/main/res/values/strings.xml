@@ -6,7 +6,12 @@
     <string name="nav_history">History</string>
     <string name="nav_statistics">Statistics</string>
 
-    <!-- Bottom Sheet & Actions -->
+    <!-- Settings & Actions -->
+    <string name="settings">Settings</string>
+    <string name="settings_title">Settings</string>
+    <string name="default_currency_title">Default Currency</string>
+    <string name="default_currency_desc">Used when creating or scanning new invoices</string>
+    <string name="filter_by_currency">Filter by currency</string>
     <string name="add_invoice">Add Invoice</string>
     <string name="take_photo">Take photo (Camera)</string>
     <string name="take_photo_desc">Full resolution photo for best text recognition</string>

@@ -19,14 +19,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.motorlog.ai.R
 import com.motorlog.app.data.local.entity.VehiculoEntity
 import com.motorlog.app.data.model.FacturaEscaneada
 import com.motorlog.app.data.model.ServicioDetectado
 import com.motorlog.app.ui.components.AgregarVehiculoDialog
-
 import com.motorlog.app.utils.CategoriaServicio
+import com.motorlog.app.utils.CurrencyFormatter
+import com.motorlog.app.utils.UserPreferencesManager
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,11 +66,23 @@ fun ValidacionFacturaScreen(
         mutableStateOf(vehiculoCoincidente ?: vehiculoActivoInicial ?: vehiculos.firstOrNull())
     }
 
+    val context = LocalContext.current
+    val defaultUserCurrency = remember { UserPreferencesManager.getDefaultCurrencyCode(context) }
+
     var fechaTexto by remember { mutableStateOf(facturaEscaneada.fecha ?: "") }
     var tallerTexto by remember { mutableStateOf(facturaEscaneada.taller ?: "") }
     var kilometrajeTexto by remember { mutableStateOf(facturaEscaneada.kilometraje?.toString() ?: "") }
     var totalTexto by remember { mutableStateOf(facturaEscaneada.totalFactura?.toString() ?: "") }
-    var monedaTexto by remember { mutableStateOf(facturaEscaneada.moneda) }
+    var monedaTexto by remember {
+        mutableStateOf(
+            if (UserPreferencesManager.isValidCurrencyCode(facturaEscaneada.moneda)) {
+                facturaEscaneada.moneda!!.uppercase()
+            } else {
+                defaultUserCurrency
+            }
+        )
+    }
+    var expandirSelectorMoneda by remember { mutableStateOf(false) }
     var notasTexto by remember { mutableStateOf("") }
 
     val servicios = remember {
@@ -310,13 +324,37 @@ fun ValidacionFacturaScreen(
                                 modifier = Modifier.weight(1f)
                             )
 
-                            OutlinedTextField(
-                                value = monedaTexto,
-                                onValueChange = { monedaTexto = it },
-                                label = { Text(stringResource(R.string.currency_label)) },
-                                singleLine = true,
-                                modifier = Modifier.weight(0.5f)
-                            )
+                            ExposedDropdownMenuBox(
+                                expanded = expandirSelectorMoneda,
+                                onExpandedChange = { expandirSelectorMoneda = !expandirSelectorMoneda },
+                                modifier = Modifier.weight(0.6f)
+                            ) {
+                                OutlinedTextField(
+                                    value = monedaTexto,
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    label = { Text(stringResource(R.string.currency_label)) },
+                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandirSelectorMoneda) },
+                                    modifier = Modifier
+                                        .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                                        .fillMaxWidth()
+                                )
+
+                                ExposedDropdownMenu(
+                                    expanded = expandirSelectorMoneda,
+                                    onDismissRequest = { expandirSelectorMoneda = false }
+                                ) {
+                                    UserPreferencesManager.COMMON_CURRENCIES.forEach { curr ->
+                                        DropdownMenuItem(
+                                            text = { Text(curr) },
+                                            onClick = {
+                                                monedaTexto = curr
+                                                expandirSelectorMoneda = false
+                                            }
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }

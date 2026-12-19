@@ -11,7 +11,7 @@ data class FacturaEscaneada(
     val taller: String? = null,
     val matricula: String? = null,
     val kilometraje: Int? = null,
-    val moneda: String = "EUR",
+    val moneda: String? = null,
     @SerialName("total_factura") val totalFactura: Double? = null,
     val servicios: List<ServicioDetectado> = emptyList()
 )

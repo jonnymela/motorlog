@@ -5,9 +5,11 @@
 
 -keepclassmembers class * {
     @kotlinx.serialization.SerialName <fields>;
+    @kotlinx.serialization.Serializable <fields>;
 }
 
--keep,allowobfuscation,allowshrinking class com.motorlog.app.data.model.** { *; }
+-keep class com.motorlog.app.data.model.** { *; }
+-keepclassmembers class com.motorlog.app.data.model.** { *; }
 
 # Keep Room Database entities and DAOs
 -keep class * extends androidx.room.RoomDatabase

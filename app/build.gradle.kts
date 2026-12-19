@@ -27,8 +27,8 @@ android {
         applicationId = "com.motorlog.ai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.8.0"
+        versionCode = 10
+        versionName = "1.10.0"
         
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
     }

@@ -19,12 +19,19 @@ import com.motorlog.ai.R
 
 import com.motorlog.app.utils.CategoriaServicio
 
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.ui.platform.LocalContext
+import com.motorlog.app.utils.CurrencyFormatter
+import com.motorlog.app.utils.UserPreferencesManager
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EstadisticasScreen(
     vehiculoActivo: VehiculoEntity?,
     facturas: List<FacturaConServicios>
 ) {
+    val context = LocalContext.current
+    val defaultUserCurrency = remember { UserPreferencesManager.getDefaultCurrencyCode(context) }
     var periodoSeleccionado by remember { mutableStateOf("This year") }
     val anioActual = remember { Calendar.getInstance().get(Calendar.YEAR).toString() }
 
@@ -36,13 +43,34 @@ fun EstadisticasScreen(
         }
     }
 
-    val gastoTotal = remember(facturasFiltradas) {
-        facturasFiltradas.sumOf { it.factura.totalFactura ?: 0.0 }
+    val monedasPresentes = remember(facturasFiltradas) {
+        facturasFiltradas
+            .map { (it.factura.currencyCode.ifBlank { it.factura.moneda }).uppercase() }
+            .distinct()
+            .filter { it.isNotBlank() }
     }
 
-    val totalVisitas = facturasFiltradas.size
+    var monedaFiltro by remember(monedasPresentes) {
+        mutableStateOf(monedasPresentes.firstOrNull() ?: defaultUserCurrency)
+    }
 
-    val costePorKm = remember(gastoTotal, vehiculoActivo, facturasFiltradas) {
+    val facturasMoneda = remember(facturasFiltradas, monedaFiltro, monedasPresentes) {
+        if (monedasPresentes.size > 1) {
+            facturasFiltradas.filter { (it.factura.currencyCode.ifBlank { it.factura.moneda }).equals(monedaFiltro, ignoreCase = true) }
+        } else {
+            facturasFiltradas
+        }
+    }
+
+    val monedaActiva = if (monedasPresentes.size > 1) monedaFiltro else (monedasPresentes.firstOrNull() ?: defaultUserCurrency)
+
+    val gastoTotal = remember(facturasMoneda) {
+        facturasMoneda.sumOf { it.factura.totalFactura ?: 0.0 }
+    }
+
+    val totalVisitas = facturasMoneda.size
+
+    val costePorKm = remember(gastoTotal, vehiculoActivo, facturasMoneda) {
         val kmAct = vehiculoActivo?.kilometrajeActual ?: 0
         if (kmAct > 0 && gastoTotal > 0) {
             gastoTotal / kmAct
@@ -50,9 +78,9 @@ fun EstadisticasScreen(
     }
 
     // Desglose por categorías mapeadas
-    val desgloseCategorias = remember(facturasFiltradas, gastoTotal) {
+    val desgloseCategorias = remember(facturasMoneda, gastoTotal) {
         val mapaCostes = mutableMapOf<CategoriaServicio, Double>()
-        facturasFiltradas.forEach { f ->
+        facturasMoneda.forEach { f ->
             f.servicios.forEach { s ->
                 val catEnum = CategoriaServicio.fromString(s.categoria)
                 val actual = mapaCostes.getOrDefault(catEnum, 0.0)
@@ -67,7 +95,8 @@ fun EstadisticasScreen(
                 CategoriaEstadistica(
                     categoriaEnum = entry.key,
                     costoTotal = entry.value,
-                    porcentaje = porcentaje
+                    porcentaje = porcentaje,
+                    monedaCode = monedaActiva
                 )
             }
     }
@@ -101,6 +130,26 @@ fun EstadisticasScreen(
             }
         }
 
+        if (monedasPresentes.size > 1) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = stringResource(R.string.filter_by_currency),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(monedasPresentes) { curr ->
+                            FilterChip(
+                                selected = monedaFiltro.equals(curr, ignoreCase = true),
+                                onClick = { monedaFiltro = curr },
+                                label = { Text(curr) }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         item {
             // KPI Cards
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -110,7 +159,7 @@ fun EstadisticasScreen(
                 ) {
                     KpiCard(
                         titulo = stringResource(R.string.total_spend),
-                        valor = String.format(java.util.Locale.US, "%.2f €", gastoTotal),
+                        valor = CurrencyFormatter.format(gastoTotal, monedaActiva),
                         modifier = Modifier.weight(1f)
                     )
 
@@ -123,7 +172,7 @@ fun EstadisticasScreen(
 
                 KpiCard(
                     titulo = stringResource(R.string.avg_cost_per_km),
-                    valor = String.format(java.util.Locale.US, "%.3f €/km", costePorKm),
+                    valor = "${CurrencyFormatter.format(costePorKm, monedaActiva)} / km",
                     subtitulo = stringResource(R.string.estimated_mileage_sub, vehiculoActivo?.kilometrajeActual ?: 0),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -162,7 +211,8 @@ fun EstadisticasScreen(
 data class CategoriaEstadistica(
     val categoriaEnum: CategoriaServicio,
     val costoTotal: Double,
-    val porcentaje: Double
+    val porcentaje: Double,
+    val monedaCode: String
 )
 
 @Composable
@@ -222,7 +272,7 @@ fun CategoriaDesgloseCard(item: CategoriaEstadistica) {
                     style = MaterialTheme.typography.bodyLarge
                 )
                 Text(
-                    text = String.format(java.util.Locale.US, "%.2f € (%.1f%%)", item.costoTotal, item.porcentaje * 100),
+                    text = "${CurrencyFormatter.format(item.costoTotal, item.monedaCode)} (${String.format(java.util.Locale.US, "%.1f%%", item.porcentaje * 100)})",
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )

@@ -74,7 +74,7 @@ class GeminiScannerService {
                       "taller": string or null,
                       "matricula": string without spaces or null,
                       "kilometraje": integer number or null,
-                      "moneda": "EUR",
+                      "moneda": 3-letter ISO 4217 currency code (e.g. "EUR", "USD", "INR", "GBP", "MXN") or null if unreadable,
                       "total_factura": decimal number or null,
                       "servicios": [
                         {

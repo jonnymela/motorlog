@@ -7,6 +7,11 @@
     <string name="nav_statistics">Estadísticas</string>
 
     <!-- Acciones y Menú Inferior -->
+    <string name="settings">Ajustes</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="default_currency_title">Moneda por Defecto</string>
+    <string name="default_currency_desc">Utilizada al crear o escanear nuevas facturas</string>
+    <string name="filter_by_currency">Filtrar por moneda</string>
     <string name="add_invoice">Añadir Factura</string>
     <string name="take_photo">Hacer foto (Cámara)</string>
     <string name="take_photo_desc">Foto a máxima resolución para mejor lectura de textos</string>

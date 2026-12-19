@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.motorlog.ai.R
@@ -27,8 +29,7 @@ import com.motorlog.app.data.local.relation.FacturaConServicios
 import com.motorlog.app.ui.components.AgregarVehiculoDialog
 import com.motorlog.app.ui.viewmodel.MotorLogViewModel
 import com.motorlog.app.ui.viewmodel.ScanUiState
-
-import androidx.compose.ui.res.stringResource
+import com.motorlog.app.utils.UserPreferencesManager
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,6 +45,7 @@ fun MainScreen(
     var pestañaSeleccionada by remember { mutableIntStateOf(0) }
     var mostrarBottomSheetEscaneo by remember { mutableStateOf(false) }
     var mostrarDialogoVehiculo by remember { mutableStateOf(false) }
+    var mostrarDialogoAjustes by remember { mutableStateOf(false) }
     var facturaDetalleSeleccionada by remember { mutableStateOf<FacturaConServicios?>(null) }
 
     var fotoCamaraUri by remember { mutableStateOf<Uri?>(null) }
@@ -119,6 +121,18 @@ fun MainScreen(
             onVehiculoCreado = { tipo, marca, modelo, anio, mat, km ->
                 mostrarDialogoVehiculo = false
                 viewModel.agregarVehiculo(tipo, marca, modelo, anio, mat, km)
+            }
+        )
+    }
+
+    if (mostrarDialogoAjustes) {
+        val monedaActual = remember { UserPreferencesManager.getDefaultCurrencyCode(context) }
+        AjustesMonedaDialog(
+            monedaActual = monedaActual,
+            onDismissRequest = { mostrarDialogoAjustes = false },
+            onMonedaSeleccionada = { nuevaMoneda ->
+                mostrarDialogoAjustes = false
+                UserPreferencesManager.setDefaultCurrencyCode(context, nuevaMoneda)
             }
         )
     }
@@ -224,6 +238,14 @@ fun MainScreen(
                                 )
                                 Spacer(Modifier.width(10.dp))
                                 Text("MotorLog", fontWeight = FontWeight.Bold)
+                            }
+                        },
+                        actions = {
+                            IconButton(onClick = { mostrarDialogoAjustes = true }) {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = stringResource(R.string.settings)
+                                )
                             }
                         },
                         colors = TopAppBarDefaults.topAppBarColors(
@@ -343,4 +365,74 @@ fun MainScreen(
             }
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AjustesMonedaDialog(
+    monedaActual: String,
+    onDismissRequest: () -> Unit,
+    onMonedaSeleccionada: (String) -> Unit
+) {
+    var expandir by remember { mutableStateOf(false) }
+    var seleccion by remember { mutableStateOf(monedaActual) }
+
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        title = { Text(stringResource(R.string.settings_title), fontWeight = FontWeight.Bold) },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(stringResource(R.string.default_currency_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.default_currency_desc), style = MaterialTheme.typography.bodySmall)
+
+                ExposedDropdownMenuBox(
+                    expanded = expandir,
+                    onExpandedChange = { expandir = !expandir }
+                ) {
+                    OutlinedTextField(
+                        value = seleccion,
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text(stringResource(R.string.currency_label)) },
+                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandir) },
+                        modifier = Modifier
+                            .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                            .fillMaxWidth()
+                    )
+
+                    ExposedDropdownMenu(
+                        expanded = expandir,
+                        onDismissRequest = { expandir = false }
+                    ) {
+                        UserPreferencesManager.COMMON_CURRENCIES.forEach { curr ->
+                            DropdownMenuItem(
+                                text = { Text(curr) },
+                                onClick = {
+                                    seleccion = curr
+                                    expandir = false
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    onMonedaSeleccionada(seleccion)
+                }
+            ) {
+                Text(stringResource(R.string.save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
+                Text(stringResource(R.string.cancel))
+            }
+        }
+    )
 }

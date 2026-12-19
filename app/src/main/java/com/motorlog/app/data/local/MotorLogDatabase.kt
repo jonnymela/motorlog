@@ -19,7 +19,7 @@ import com.motorlog.app.data.local.entity.VehiculoEntity
         FacturaEntity::class,
         ServicioEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class MotorLogDatabase : RoomDatabase() {
@@ -38,6 +38,13 @@ abstract class MotorLogDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE facturas ADD COLUMN currencyCode TEXT NOT NULL DEFAULT 'EUR'")
+                db.execSQL("UPDATE facturas SET currencyCode = moneda WHERE moneda IS NOT NULL AND length(moneda) > 0")
+            }
+        }
+
         fun getDatabase(context: Context): MotorLogDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -45,7 +52,7 @@ abstract class MotorLogDatabase : RoomDatabase() {
                     MotorLogDatabase::class.java,
                     "motorlog_database"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance

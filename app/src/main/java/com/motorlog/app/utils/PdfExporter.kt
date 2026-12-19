@@ -71,7 +71,9 @@ object PdfExporter {
             yPos += 18f
             canvas.drawText("Current Mileage: ${vehiculo.kilometrajeActual} km", 20f, yPos, textPaint)
             val totalGasto = facturas.sumOf { it.factura.totalFactura ?: 0.0 }
-            canvas.drawText("Total Accumulated Spend: ${String.format(Locale.US, "%.2f €", totalGasto)}", 320f, yPos, textPaint)
+            val defaultCurrency = UserPreferencesManager.getDefaultCurrencyCode(context)
+            val totalGastoText = CurrencyFormatter.format(totalGasto, defaultCurrency)
+            canvas.drawText("Total Accumulated Spend: $totalGastoText", 320f, yPos, textPaint)
 
             // Service History Table Section
             yPos += 40f
@@ -113,7 +115,8 @@ object PdfExporter {
                 canvas.drawText("${f.kilometraje ?: "-"} km", 100f, yPos, textPaint)
                 canvas.drawText((f.taller ?: "Workshop").take(18), 160f, yPos, textPaint)
                 canvas.drawText(serviciosTrunc, 290f, yPos, textPaint)
-                canvas.drawText(String.format(Locale.US, "%.2f €", f.totalFactura ?: 0.0), 510f, yPos, textPaint)
+                val lineAmount = CurrencyFormatter.format(f.totalFactura ?: 0.0, f.currencyCode.ifBlank { f.moneda })
+                canvas.drawText(lineAmount, 510f, yPos, textPaint)
 
                 yPos += 18f
                 paint.color = Color.parseColor("#EEEEEE")

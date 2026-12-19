@@ -33,6 +33,8 @@ import com.motorlog.app.utils.CategoriaServicio
 
 import androidx.compose.material.icons.filled.Edit
 
+import com.motorlog.app.utils.CurrencyFormatter
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistorialScreen(
@@ -286,7 +288,7 @@ fun FacturaDetalleDialog(
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(stringResource(R.string.date_km_format, f.fecha ?: "-", f.kilometraje?.toString() ?: "-"))
                         Text(
-                            text = "Total: ${String.format(java.util.Locale.US, "%.2f %s", f.totalFactura ?: 0.0, f.moneda)}",
+                            text = "Total: ${CurrencyFormatter.format(f.totalFactura ?: 0.0, f.currencyCode.ifBlank { f.moneda })}",
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -321,7 +323,7 @@ fun FacturaDetalleDialog(
                                 Text(servicio.descripcion)
                             }
                             Text(
-                                text = String.format(java.util.Locale.US, "%.2f €", servicio.costo),
+                                text = CurrencyFormatter.format(servicio.costo, f.currencyCode.ifBlank { f.moneda }),
                                 fontWeight = FontWeight.Bold
                             )
                         }
